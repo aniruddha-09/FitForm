@@ -1,0 +1,33 @@
+disabled_rules:
+  - trailing_whitespace
+  - line_length
+  - type_body_length
+  - file_length
+  - function_body_length
+  - cyclomatic_complexity
+  - force_cast
+
+opt_in_rules:
+  - empty_count
+  - closure_spacing
+  - contains_over_filter_count
+  - discouraged_optional_boolean
+  - empty_string
+  - first_where
+  - modifier_order
+  - overridden_super_call
+  - private_action
+  - private_outlet
+  - toggle_bool
+  - unused_declaration
+
+excluded:
+  - .build
+  - Package.swift
+  - Tests
+
+identifier_name:
+  min_length: 1
+
+nesting:
+  type_level: 3
