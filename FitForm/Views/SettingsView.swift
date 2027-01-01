@@ -5,6 +5,7 @@ struct SettingsView: View {
 
     @Bindable var viewModel: WorkoutViewModel
     @State private var localSettings: WorkoutSettings
+    @Environment(ThemeManager.self) private var themeManager
 
     init(viewModel: WorkoutViewModel) {
         self.viewModel = viewModel
@@ -12,6 +13,7 @@ struct SettingsView: View {
     }
 
     var body: some View {
+        @Bindable var theme = themeManager
         NavigationStack {
             Form {
                 Section("Workout") {
@@ -78,11 +80,57 @@ struct SettingsView: View {
                         .accessibilityIdentifier(AccessibilityID.Settings.healthKitToggle)
                 }
 
+                Section("Appearance") {
+                    Picker("Theme", selection: $theme.colorSchemePreference) {
+                        ForEach(ThemeManager.ColorSchemePreference.allCases, id: \.self) { pref in
+                            Text(pref.rawValue).tag(pref)
+                        }
+                    }
+
+                    Picker("Accent Color", selection: $theme.accentColorChoice) {
+                        ForEach(ThemeManager.AccentColorChoice.allCases, id: \.self) { color in
+                            HStack {
+                                Circle().fill(color.color).frame(width: 14, height: 14)
+                                Text(color.rawValue)
+                            }
+                            .tag(color)
+                        }
+                    }
+                }
+
+                Section("More") {
+                    NavigationLink {
+                        AchievementsView()
+                    } label: {
+                        Label("Achievements", systemImage: "trophy.fill")
+                    }
+
+                    NavigationLink {
+                        CustomWorkoutBuilderView()
+                    } label: {
+                        Label("My Custom Workouts", systemImage: "hammer.fill")
+                    }
+
+                    NavigationLink {
+                        ProgressChartsView()
+                    } label: {
+                        Label("Progress Charts", systemImage: "chart.bar.fill")
+                    }
+                }
+
+                Section("Sync") {
+                    NavigationLink {
+                        CloudSyncSettingsView()
+                    } label: {
+                        Label("iCloud Sync", systemImage: "icloud.fill")
+                    }
+                }
+
                 Section("About") {
                     HStack {
                         Text("Version")
                         Spacer()
-                        Text("1.0.0")
+                        Text("1.1.0")
                             .foregroundStyle(.secondary)
                     }
                 }

@@ -32,18 +32,26 @@ struct ContentView: View {
             }
             .tag(1)
 
+            NavigationStack {
+                ProgressChartsView()
+            }
+            .tabItem {
+                Label("Progress", systemImage: "chart.bar.fill")
+            }
+            .tag(2)
+
             WorkoutHistoryView()
                 .tabItem {
                     Label("History", systemImage: "clock.arrow.circlepath")
                 }
-                .tag(2)
+                .tag(3)
                 .accessibilityIdentifier(AccessibilityID.Tabs.history)
 
             SettingsView(viewModel: viewModel)
                 .tabItem {
                     Label("Settings", systemImage: "gearshape")
                 }
-                .tag(3)
+                .tag(4)
                 .accessibilityIdentifier(AccessibilityID.Tabs.settings)
         }
         .task {

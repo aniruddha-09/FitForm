@@ -15,6 +15,18 @@ Real-time exercise form analysis and coaching powered by Apple Vision framework.
 - **Workout History** — SwiftData persistence with stats, breakdown, and JSON export
 - **Configurable Strictness** — Lenient/Moderate/Strict form tolerance levels
 - **Performance Metrics** — FPS, inference time, memory usage tracking
+- **Progress Charts** — Weekly/monthly trends for reps, form scores, calories using Swift Charts
+- **Achievements & Streaks** — Gamification with 18 badges across 5 categories and streak tracking
+- **Rest Timer** — Auto-countdown between sets with haptic alerts and skip option
+- **Custom Workout Builder** — Create, edit, and save your own workout routines
+- **Social Sharing** — Share workout summary cards as images to any platform
+- **Exercise Form Guides** — Animated stick-figure demos showing correct exercise form
+- **Dark/Light Theme** — Custom color scheme and accent color picker beyond system default
+- **Home Screen Widget** — WidgetKit extension showing streak and today's workout stats
+- **WatchOS Companion** — Apple Watch app with live rep count and heart rate display
+- **CloudKit Sync** — Sync workout history across all your Apple devices via iCloud
+- **Workout Templates** — Predefined routines with 5 built-in templates across difficulty levels
+- **Onboarding Flow** — Multi-page walkthrough with feature overview and permission requests
 
 ## Architecture
 

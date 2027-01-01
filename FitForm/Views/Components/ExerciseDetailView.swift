@@ -67,6 +67,10 @@ struct ExerciseDetailView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
 
+                // Form guide animation
+                ExerciseGuideView(exerciseType: exercise)
+                    .padding(.horizontal)
+
                 // Key joints monitored
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Joints Monitored")

@@ -4,6 +4,8 @@ import SwiftData
 @main
 struct FitFormApp: App {
 
+    @State private var themeManager = ThemeManager()
+
     init() {
         CrashReporter.shared.install()
     }
@@ -25,6 +27,9 @@ struct FitFormApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(themeManager.colorSchemePreference.colorScheme)
+                .tint(themeManager.accentColorChoice.color)
+                .environment(themeManager)
         }
         .modelContainer(sharedModelContainer)
     }

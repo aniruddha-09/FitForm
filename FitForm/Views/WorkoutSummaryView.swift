@@ -6,6 +6,9 @@ struct WorkoutSummaryView: View {
     @Bindable var viewModel: WorkoutViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var isSaving = false
+    @State private var showingShareSheet = false
+    @State private var newBadges: [Achievement] = []
+    @State private var achievementManager = AchievementManager()
 
     var body: some View {
         NavigationStack {
@@ -24,6 +27,11 @@ struct WorkoutSummaryView: View {
 
                     // Performance metrics
                     performanceSection
+
+                    // New badges
+                    if !newBadges.isEmpty {
+                        badgesSection
+                    }
 
                     // Action buttons
                     actionButtons
@@ -156,6 +164,35 @@ struct WorkoutSummaryView: View {
         }
     }
 
+    // MARK: - Badges
+
+    private var badgesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("New Badges Unlocked!")
+                .font(.headline)
+                .foregroundStyle(.orange)
+
+            ForEach(newBadges) { badge in
+                HStack(spacing: 12) {
+                    Image(systemName: badge.icon)
+                        .font(.title2)
+                        .foregroundStyle(badge.category.color)
+                    VStack(alignment: .leading) {
+                        Text(badge.title)
+                            .font(.subheadline.weight(.semibold))
+                        Text(badge.description)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(badge.category.color.opacity(0.1))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+        }
+    }
+
     // MARK: - Actions
 
     private var actionButtons: some View {
@@ -163,6 +200,15 @@ struct WorkoutSummaryView: View {
             Button {
                 isSaving = true
                 viewModel.saveWorkout()
+                achievementManager.recordWorkoutDate()
+                let totalReps = viewModel.completedSets.reduce(0) { $0 + $1.completedReps }
+                newBadges = achievementManager.checkAchievements(
+                    totalWorkouts: 1,
+                    totalReps: totalReps,
+                    totalCalories: viewModel.totalCalories,
+                    bestFormScore: viewModel.completedSets.map(\.formScoreOverall).max() ?? 0,
+                    avgFormInWorkout: averageFormScore
+                )
                 Task {
                     await viewModel.saveToHealthKit()
                     isSaving = false
@@ -185,6 +231,28 @@ struct WorkoutSummaryView: View {
             .disabled(isSaving)
             .accessibilityLabel("Save workout to history")
             .accessibilityIdentifier(AccessibilityID.Summary.saveButton)
+
+            // Share button
+            Button {
+                showingShareSheet = true
+            } label: {
+                Label("Share Workout Card", systemImage: "square.and.arrow.up")
+                    .font(.subheadline.weight(.medium))
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(.regularMaterial)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+            .sheet(isPresented: $showingShareSheet) {
+                let exerciseNames = viewModel.completedSets.compactMap { $0.exerciseType?.displayName }
+                WorkoutShareSheet(
+                    totalReps: viewModel.completedSets.reduce(0) { $0 + $1.completedReps },
+                    avgFormScore: averageFormScore,
+                    calories: viewModel.totalCalories,
+                    duration: viewModel.elapsedTime,
+                    exercises: Array(Set(exerciseNames))
+                )
+            }
 
             Button {
                 dismiss()
