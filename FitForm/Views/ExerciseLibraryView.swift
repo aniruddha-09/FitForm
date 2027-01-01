@@ -38,10 +38,12 @@ struct ExerciseLibraryView: View {
                             FilterChip(title: "All", isSelected: selectedMuscleGroup == nil) {
                                 selectedMuscleGroup = nil
                             }
+                            .accessibilityIdentifier(AccessibilityID.ExerciseLibrary.filterAll)
                             ForEach(allMuscleGroups, id: \.self) { muscle in
                                 FilterChip(title: muscle, isSelected: selectedMuscleGroup == muscle) {
                                     selectedMuscleGroup = (selectedMuscleGroup == muscle) ? nil : muscle
                                 }
+                                .accessibilityIdentifier(AccessibilityID.ExerciseLibrary.filterChip(muscle))
                             }
                         }
                         .padding(.horizontal)
@@ -50,10 +52,19 @@ struct ExerciseLibraryView: View {
                     // Exercise cards
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                         ForEach(filteredExercises, id: \.self) { exercise in
-                            ExerciseCard(exercise: exercise) {
-                                viewModel.startWorkout(exercise: exercise)
-                                showingWorkout = true
+                            NavigationLink {
+                                ExerciseDetailView(exercise: exercise) {
+                                    viewModel.startWorkout(exercise: exercise)
+                                    showingWorkout = true
+                                }
+                            } label: {
+                                ExerciseCard(exercise: exercise) {
+                                    viewModel.startWorkout(exercise: exercise)
+                                    showingWorkout = true
+                                }
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier(AccessibilityID.ExerciseLibrary.exerciseCard(exercise.rawValue))
                         }
                     }
                     .padding(.horizontal)
@@ -62,6 +73,7 @@ struct ExerciseLibraryView: View {
             }
             .navigationTitle("Exercises")
             .searchable(text: $searchText, prompt: "Search exercises")
+        .accessibilityIdentifier(AccessibilityID.ExerciseLibrary.searchField)
             .fullScreenCover(isPresented: $showingWorkout) {
                 NavigationStack {
                     WorkoutView(viewModel: viewModel)

@@ -138,6 +138,7 @@ final class WorkoutViewModel {
         }
 
         logger.info("Workout started: \(self.currentExercise.displayName)")
+        AnalyticsService.shared.trackWorkoutStarted(exercise: currentExercise)
     }
 
     func pauseWorkout() {
@@ -183,6 +184,16 @@ final class WorkoutViewModel {
             let totalReps = completedSets.reduce(0) { $0 + $1.completedReps }
             audioService.announceWorkoutEnd(totalReps: totalReps)
         }
+
+        let totalRepsCount = completedSets.reduce(0) { $0 + $1.completedReps }
+        let avgScore = completedSets.isEmpty ? 0.0 :
+            completedSets.reduce(0.0) { $0 + $1.formScoreOverall } / Double(completedSets.count)
+        AnalyticsService.shared.trackWorkoutCompleted(
+            duration: elapsedTime,
+            reps: totalRepsCount,
+            avgScore: avgScore,
+            exercises: completedSets.map { $0.exerciseTypeRaw }
+        )
 
         logger.info("Workout finished: \(self.completedSets.count) sets, \(self.totalCalories, format: .fixed(precision: 0)) kcal")
     }
@@ -288,6 +299,8 @@ final class WorkoutViewModel {
             audioService.announceRep(event.repNumber, formScore: event.formScore.overall)
         }
 
+        AnalyticsService.shared.trackRepCompleted(exercise: currentExercise, formScore: event.formScore.overall)
+
         logger.info("Rep \(event.repNumber): score=\(event.formScore.overall, format: .fixed(precision: 0))")
     }
 
@@ -330,6 +343,7 @@ final class WorkoutViewModel {
         settings = newSettings
         settings.save()
         audioService.setEnabled(newSettings.audioFeedbackEnabled && newSettings.voiceCoachEnabled)
+        AnalyticsService.shared.trackSettingsChanged(setting: "updated", value: "batch")
     }
 
     // MARK: - Cleanup

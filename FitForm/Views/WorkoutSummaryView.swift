@@ -184,6 +184,7 @@ struct WorkoutSummaryView: View {
             }
             .disabled(isSaving)
             .accessibilityLabel("Save workout to history")
+            .accessibilityIdentifier(AccessibilityID.Summary.saveButton)
 
             Button {
                 dismiss()
@@ -193,6 +194,7 @@ struct WorkoutSummaryView: View {
                     .foregroundStyle(.red)
             }
             .accessibilityLabel("Discard workout without saving")
+            .accessibilityIdentifier(AccessibilityID.Summary.discardButton)
         }
     }
 

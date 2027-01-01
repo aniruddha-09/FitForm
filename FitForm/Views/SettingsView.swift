@@ -20,6 +20,7 @@ struct SettingsView: View {
                         value: $localSettings.countdownSeconds,
                         in: 1...10
                     )
+                    .accessibilityIdentifier(AccessibilityID.Settings.countdownStepper)
 
                     Stepper(
                         "Rest between sets: \(localSettings.restBetweenSets)s",
@@ -27,19 +28,27 @@ struct SettingsView: View {
                         in: 5...120,
                         step: 5
                     )
+                    .accessibilityIdentifier(AccessibilityID.Settings.restStepper)
                 }
 
                 Section("Feedback") {
                     Toggle("Audio Feedback", isOn: $localSettings.audioFeedbackEnabled)
+                        .accessibilityIdentifier(AccessibilityID.Settings.audioToggle)
                     Toggle("Haptic Feedback", isOn: $localSettings.hapticFeedbackEnabled)
+                        .accessibilityIdentifier(AccessibilityID.Settings.hapticToggle)
                     Toggle("Voice Coach", isOn: $localSettings.voiceCoachEnabled)
+                        .accessibilityIdentifier(AccessibilityID.Settings.voiceToggle)
                 }
 
                 Section("Display") {
                     Toggle("Skeleton Overlay", isOn: $localSettings.showSkeletonOverlay)
+                        .accessibilityIdentifier(AccessibilityID.Settings.skeletonToggle)
                     Toggle("Form Feedback", isOn: $localSettings.showFormFeedback)
+                        .accessibilityIdentifier(AccessibilityID.Settings.formFeedbackToggle)
                     Toggle("Rep Counter", isOn: $localSettings.showRepCounter)
+                        .accessibilityIdentifier(AccessibilityID.Settings.repCounterToggle)
                     Toggle("Calorie Estimate", isOn: $localSettings.showCalorieEstimate)
+                        .accessibilityIdentifier(AccessibilityID.Settings.calorieToggle)
                 }
 
                 Section("Detection") {
@@ -61,10 +70,12 @@ struct SettingsView: View {
                             Text(level.rawValue.capitalized).tag(level)
                         }
                     }
+                    .accessibilityIdentifier(AccessibilityID.Settings.strictnessPicker)
                 }
 
                 Section("Health") {
                     Toggle("Save to HealthKit", isOn: $localSettings.saveToHealthKit)
+                        .accessibilityIdentifier(AccessibilityID.Settings.healthKitToggle)
                 }
 
                 Section("About") {

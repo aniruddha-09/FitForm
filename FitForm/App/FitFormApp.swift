@@ -4,6 +4,10 @@ import SwiftData
 @main
 struct FitFormApp: App {
 
+    init() {
+        CrashReporter.shared.install()
+    }
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([WorkoutSession.self, ExerciseSet.self])
         let configuration = ModelConfiguration(

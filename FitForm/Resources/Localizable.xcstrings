@@ -1,0 +1,146 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "app.name": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "FitForm" } }
+      }
+    },
+    "tab.workout": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Workout" } }
+      }
+    },
+    "tab.history": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "History" } }
+      }
+    },
+    "tab.settings": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Settings" } }
+      }
+    },
+    "workout.reps": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "REPS" } }
+      }
+    },
+    "workout.form": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "FORM" } }
+      }
+    },
+    "workout.getReady": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Get Ready!" } }
+      }
+    },
+    "workout.greatWorkout": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Great Workout!" } }
+      }
+    },
+    "workout.totalReps": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Total Reps" } }
+      }
+    },
+    "workout.avgForm": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Avg Form" } }
+      }
+    },
+    "workout.calories": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Calories" } }
+      }
+    },
+    "workout.sets": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sets" } }
+      }
+    },
+    "workout.setsBreakdown": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sets Breakdown" } }
+      }
+    },
+    "workout.performance": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Performance" } }
+      }
+    },
+    "workout.save": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save Workout" } }
+      }
+    },
+    "workout.saving": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Saving…" } }
+      }
+    },
+    "workout.discard": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Discard" } }
+      }
+    },
+    "history.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "History" } }
+      }
+    },
+    "history.thisWeek": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This Week" } }
+      }
+    },
+    "history.allWorkouts": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "All Workouts" } }
+      }
+    },
+    "history.empty.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No Workouts Yet" } }
+      }
+    },
+    "history.empty.description": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Complete your first workout to see your history here." } }
+      }
+    },
+    "settings.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Settings" } }
+      }
+    },
+    "settings.workout": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Workout" } }
+      }
+    },
+    "settings.feedback": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Feedback" } }
+      }
+    },
+    "settings.display": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Display" } }
+      }
+    },
+    "settings.detection": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Detection" } }
+      }
+    },
+    "exercises.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Exercises" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -90,6 +90,7 @@ struct WorkoutView: View {
                     Text("REPS")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.7))
+                        .accessibilityIdentifier(AccessibilityID.Workout.repCounter)
                 }
             }
 
@@ -105,6 +106,7 @@ struct WorkoutView: View {
                     Text("FORM")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.7))
+                        .accessibilityIdentifier(AccessibilityID.Workout.formGrade)
                 }
             }
         }
@@ -160,6 +162,7 @@ struct WorkoutView: View {
                         .foregroundStyle(.white)
                 }
                 .accessibilityLabel("Pause workout")
+                .accessibilityIdentifier(AccessibilityID.Workout.pauseButton)
             } else if viewModel.workoutState == .paused {
                 Button {
                     viewModel.resumeWorkout()
@@ -169,6 +172,7 @@ struct WorkoutView: View {
                         .foregroundStyle(.green)
                 }
                 .accessibilityLabel("Resume workout")
+                .accessibilityIdentifier(AccessibilityID.Workout.resumeButton)
             }
 
             // Finish
@@ -180,6 +184,7 @@ struct WorkoutView: View {
                     .foregroundStyle(.red)
             }
             .accessibilityLabel("Finish workout")
+            .accessibilityIdentifier(AccessibilityID.Workout.finishButton)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 14)
@@ -204,6 +209,7 @@ struct WorkoutView: View {
                 Text("Get Ready!")
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.8))
+                    .accessibilityIdentifier(AccessibilityID.Workout.countdownLabel)
             }
         }
     }

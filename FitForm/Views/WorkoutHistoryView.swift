@@ -13,6 +13,7 @@ struct WorkoutHistoryView: View {
                     ProgressView("Loading…")
                 } else if viewModel.workouts.isEmpty {
                     emptyState
+                        .accessibilityIdentifier(AccessibilityID.History.emptyState)
                 } else {
                     workoutList
                 }
@@ -27,6 +28,7 @@ struct WorkoutHistoryView: View {
                             Image(systemName: "square.and.arrow.up")
                         }
                         .accessibilityLabel("Export workout data")
+                        .accessibilityIdentifier(AccessibilityID.History.exportButton)
                     }
                 }
             }
